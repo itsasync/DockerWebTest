@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   web:
     build:
@@ -7,14 +5,13 @@ services:
       dockerfile: Dockerfile
     container_name: siteweb
     ports:
-      - "5000:5000"
+      - "5000:5000"  
     environment:
       - FLASK_ENV=development
       - FLASK_DEBUG=1
       - PORT=5000
     volumes:
-      - .:/app        # Monte le dossier local pour recharger automatiquement le code
-    command: flask run --host=0.0.0.0 --port=5000
+      - .:/app         
     depends_on:
       - db
     restart: always
@@ -29,7 +26,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5433:5433"
+      - "5433:5432"  # Port PostgreSQL corrigé
 
 volumes:
   pgdata:
